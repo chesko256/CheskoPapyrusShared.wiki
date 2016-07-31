@@ -252,6 +252,21 @@ Since API Version: 1
 
 **Return value:** None.
 
+**Example:**
+```
+scriptname myWagonEventReceiver extends FallbackEventReceiverForm
+
+function RaiseEvent(String asEventName, Bool[] pushedBools, Int[] pushedInts, Float[] pushedFloats, Form[] pushedForms, String[] pushedStrings)
+  if asEventName == "myCoolEvent"
+    bool firstParam = pushedBools[0]
+    string secondParam = pushedStrings[0]
+    int thirdParam = pushedInts[0]
+    int fourthParam = pushedInts[1]
+    (self as myWagonScript).myCoolEventCallback(firstParam, secondParam, thirdParam, fourthParam)
+  endif
+endFunction
+```
+
 # FallbackEventReceiverAlias functions
 
 ---
