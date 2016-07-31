@@ -25,8 +25,30 @@ Since API Version: 1
 
 **Return value:** True if the SKSE or Fallback event was successfully sent, false otherwise.
 
+**Example:**
+```
+scriptname someOtherScript extends ObjectReference
+
+Quest property MyEventEmitter auto
+
+function bar()
+  ; Send myCoolEvent using SKSE ModEvent OR Fallback Event, depending on
+  ; if the user has SKSE or not.
+
+  FallbackEventEmitter emitter = MyEventEmitter as FallbackEventEmitter
+  int handle = emitter.Create("myCoolEvent")
+  if handle
+    emitter.PushBool(handle, true)
+    emitter.PushString(handle, "eat at joe's")
+    emitter.PushInt(handle, 42)
+    emitter.PushInt(handle, 17)
+    emitter.Send(handle)
+  endif
+endFunction
+```
+
 ---
-### `Release(FallbackEventHandler handle)`
+### `Release(int handle)`
 Since API Version: 1
 
 **Description:** Releases the created SKSE / Fallback event handle without sending it.
