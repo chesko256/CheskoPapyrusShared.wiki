@@ -46,6 +46,23 @@ Since API Version: 1
 
 **Return value:** None.
 
+**Example:**
+```
+scriptname myWagonScript extends ObjectReference
+
+Quest property MyEventEmitter auto
+
+function foo()
+  ; Register for the custom event.
+  FallbackEventEmitter emitter = MyEventEmitter as FallbackEventEmitter
+  emitter.RegisterFormForModEventWithFallback("myCoolEvent", "myCoolEventCallback", self as Form)
+endFunction
+
+Event myCoolEventCallback(bool someBool, string someString, int someInt, int anotherInt)
+  ; do something cool here!
+endEvent
+```
+
 ---
 ### `RegisterAliasForModEventWithFallback(string asEventName, string asCallbackName, Alias akReceiver)`
 Since API Version: 1
@@ -59,6 +76,23 @@ Since API Version: 1
 
 **Return value:** None.
 
+**Example:**
+```
+scriptname myPlayerAlias extends ReferenceAlias
+
+Quest property MyEventEmitter auto
+
+function foo()
+  ; Register for the custom event.
+  FallbackEventEmitter emitter = MyEventEmitter as FallbackEventEmitter
+  emitter.RegisterAliasForModEventWithFallback("myCoolEvent", "myCoolEventCallback", self as Alias)
+endFunction
+
+Event myCoolEventCallback(bool someBool, string someString, int someInt, int anotherInt)
+  ; do something cool here!
+endEvent
+```
+
 ---
 ### `RegisterActiveMagicEffectForModEventWithFallback(string asEventName, string asCallbackname, ActiveMagicEffect akReceiver)`
 Since API Version: 1
@@ -71,6 +105,23 @@ Since API Version: 1
 * akReceiver: The ActiveMagicEffect that will receive this event.
 
 **Return value:** None.
+
+**Example:**
+```
+scriptname someCoolEffect extends ActiveMagicEffect
+
+Quest property MyEventEmitter auto
+
+function foo()
+  ; Register for the custom event.
+  FallbackEventEmitter emitter = MyEventEmitter as FallbackEventEmitter
+  emitter.RegisterActiveMagicEffectForModEventWithFallback("myCoolEvent", "myCoolEventCallback", self as ActiveMagicEffect)
+endFunction
+
+Event myCoolEventCallback(bool someBool, string someString, int someInt, int anotherInt)
+  ; do something cool here!
+endEvent
+```
 
 ---
 ### `UnregisterFormForModEventWithFallback(string asEventName, Form akReceiver)`
